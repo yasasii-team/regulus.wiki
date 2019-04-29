@@ -109,7 +109,7 @@ class CallbackController < ApplicationController
 end
 ```
 ## メッセージをプッシュする
-こんな感じ
+コマンドじゃなくてRubyのコード使って送信するならこんな感じ
 ```ruby
 require 'line/bot'
 
