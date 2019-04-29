@@ -58,15 +58,38 @@ userIdはフォローイベントで取得することにする
 ```bash
 $ rails g controller callback
 ```
+`gem 'line-bot-api'`を追加する
+```ruby
+gem 'line-bot-api'
+```
 ```ruby
 class CallbackController < ApplicationController
+
   # callbackアクションのCSRFトークン認証を無効にする
   # CSRFトークン認証っていうのは外部からの不正なPOSTを防ぐものだけど
-  # 今回は外部からのコールバックなのでリクエストヘッダーで認証を行うので不要
+  # 今回は外部からのコールバックなので署名認証を行うので不要
   protect_from_forgery except: :callback
+
+  # from line-bot-api
+  require 'line/bot'
+
   def callback
+
+    # リクエストボディーの取得
+    body = request.body.read
+
+    # リクエストの署名を取得
+    signature = request.env['HTTP_X_LINE_SIGNATURE']
+
+    # 比較して認証する
+    return head :bad_request unless client.validate_signature(body, signature)
+
+    # イベントパラメータ(配列)の取得
+    events = client.parse_events_from(body)
+    # Ex.友達登録
+    # [{"type"=>"follow", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1234567891011}]
+    # Ex.メッセージ受信
+    # [{"type"=>"message", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1234567891011, "message"=>{"type"=>"text", "id"=>"...", "text"=>"送信されたテキスト"}}]
   end
 end
 ```
-```bash
-Parameters: {"events"=>[{"type"=>"follow", "replyToken"=>"a4b0a8b2ba664c4f9848cc7b4fc21cee", "source"=>{"userId"=>"<友達になったアカウントのuserId>", "type"=>"user"}, "timestamp"=>1556515617069}], "destination"=>"U2ba6b1cd31a394d5735a96b2c5a8f761", "linebot"=>{"events"=>[{"type"=>"follow", "replyToken"=>"a4b0a8b2ba664c4f9848cc7b4fc21cee", "source"=>{"userId"=>"<友達になったアカウントのuserId>", "type"=>"user"}, "timestamp"=>1556515617069}], "destination"=>"U2ba6b1cd31a394d5735a96b2c5a8f761"}}
