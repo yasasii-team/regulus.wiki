@@ -86,10 +86,12 @@ class CallbackController < ApplicationController
 
     # イベントパラメータ(配列)の取得
     events = client.parse_events_from(body)
-    # Ex.友達登録
-    # [{"type"=>"follow", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1234567891011}]
+    # Ex.フォロー
+    # [#<Line::Bot::Event::Follow:0x000055ad6268a4b0 @src={"type"=>"follow", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1556518311726}>]
+    # Ex.アンフォロー
+    # [#<Line::Bot::Event::Unfollow:0x000055ad62500fb8 @src={"type"=>"unfollow", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1556518212301}>]
     # Ex.メッセージ受信
-    # [{"type"=>"message", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1234567891011, "message"=>{"type"=>"text", "id"=>"...", "text"=>"送信されたテキスト"}}]
+    # [#<Line::Bot::Event::Message:0x00007f5bc00359f8 @src={"type"=>"message", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1556518109897, "message"=>{"type"=>"text", "id"=>"...", "text"=>"コメント"}}>]
   end
 end
 ```
