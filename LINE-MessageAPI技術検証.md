@@ -92,6 +92,19 @@ class CallbackController < ApplicationController
     # [#<Line::Bot::Event::Unfollow:0x000055ad62500fb8 @src={"type"=>"unfollow", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1556518212301}>]
     # Ex.メッセージ受信
     # [#<Line::Bot::Event::Message:0x00007f5bc00359f8 @src={"type"=>"message", "replyToken"=>"...", "source"=>{"userId"=>"...", "type"=>"user"}, "timestamp"=>1556518109897, "message"=>{"type"=>"text", "id"=>"...", "text"=>"コメント"}}>]
+
+    events.each do |event|
+      case event
+      when Line::Bot::Event::Message
+        user_id = event['source']['userId']
+
+        # こんな感じで存在しなければ保存しておく
+        User.find_or_create_by!(line_user_id: user_id)
+      end
+    end
+
+    # 有効なリクエストの場合、必ずステータス200を返却する
+    head :ok
   end
 end
 ```
