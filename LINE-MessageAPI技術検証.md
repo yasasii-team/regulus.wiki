@@ -63,6 +63,10 @@ $ rails g controller callback
 gem 'line-bot-api'
 ```
 ```ruby
+Rails.application.routes.draw do
+  post '/callback' => 'callback#callback'
+end
+
 class CallbackController < ApplicationController
 
   # callbackアクションのCSRFトークン認証を無効にする
@@ -108,6 +112,9 @@ class CallbackController < ApplicationController
   end
 end
 ```
+MessageAPI チャンネル基本設定の Webhook URL にcallback用のURLを設定する
+
+MessageAPI チャンネル基本設定 Webhook送信 を「利用する」に設定する
 ## メッセージをプッシュする
 コマンドじゃなくてRubyのコード使って送信するならこんな感じ
 ```ruby
