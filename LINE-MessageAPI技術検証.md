@@ -108,3 +108,18 @@ class CallbackController < ApplicationController
   end
 end
 ```
+## メッセージをプッシュする
+こんな感じ
+```ruby
+require 'line/bot'
+
+message = [{ type: 'text', text: '送信するメッセージ' }]
+client.push_message(user_id, message)
+
+def client
+  @client ||= Line::Bot::Client.new do |config|
+    config.channel_secret = Rails.application.credentials.line_channel_secret
+    config.channel_token = Rails.application.credentials.line_channel_secret
+  end
+end
+```
