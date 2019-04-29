@@ -132,4 +132,5 @@ end
 ```
 複数送信なら`client.multicast([userIds],[messages]) `
 
-友達全員に対して一斉送信するメソッドが見つからなかったけどモンキーパッチあててやれば実現可能。
+[ブロードキャスト送信](https://developers.line.biz/ja/reference/messaging-api/#send-broadcast-message)に対応するメソッドが見つからなかった
+- モンキーパッチをあててやれば実現可能
