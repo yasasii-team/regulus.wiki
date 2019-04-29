@@ -125,8 +125,8 @@ client.push_message(user_id, message)
 
 def client
   @client ||= Line::Bot::Client.new do |config|
-    config.channel_secret = Rails.application.credentials.line_channel_secret
-    config.channel_token = Rails.application.credentials.line_channel_secret
+    config.channel_secret = Rails.application.credentials.line[:channel_secret]
+    config.channel_token = Rails.application.credentials.line[:access_token]
   end
 end
 ```
