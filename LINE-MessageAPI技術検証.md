@@ -79,7 +79,7 @@ class CallbackController < ApplicationController
 
   def callback
 
-    # リクエストボディーの取得
+    # リクエストボディの取得
     body = request.body.read
 
     # リクエストの署名を取得
