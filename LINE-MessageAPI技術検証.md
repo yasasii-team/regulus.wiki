@@ -99,7 +99,7 @@ class CallbackController < ApplicationController
 
     events.each do |event|
       case event
-      when Line::Bot::Event::Message
+      when Line::Bot::Event::Follow
         user_id = event['source']['userId']
 
         # こんな感じで存在しなければ保存しておく
